@@ -18975,4 +18975,74 @@ ID ACCOUNT10 A11 B
         <tag>稳定性</tag>
       </tags>
   </entry>
+  <entry>
+    <title>我的博客为什么会自动跳转到一个陌生 IP？</title>
+    <url>/20261227-51la-widget-redirect/</url>
+    <content><![CDATA[0. 概览刚刚一个朋友告诉我，博客跳转到赌博网站了。打开 hisen.me，浏览器会跳到一个陌生的 IP，端口是 63776。
+我第一反应是，域名解析出问题了？
+查了一圈，问题出在博客最底下那个显示访问量的挂件上。51.la 的统计展示脚本 quote.js 被黑导致添加了跳转指令。
+10 月份，这个挂件也出过问题。当时证书过期，浏览器拒绝加载脚本，页面底部少了几行数字。这次脚本加载成功了，读者却看不了文章了。
+
+
+本次问题截图：手机浏览器的地址栏里，hisen.me 对应的标题成了「澳门银河」。电脑上跳出来的注册页还要求填写手机号、验证码和真实姓名。
+
+  
+  
+
+
+1. 用 curl 访问，为什么一切正常？我先让 Codex 帮我查了域名解析。本机、阿里公共 DNS 和 Cloudflare 的两台权威服务器，查到的 IPv4、IPv6 地址都一致。
+接着看服务器有没有让浏览器跳转。用 curl 请求两次，只看响应头，不跟着跳。
+curl -sS -D - -o /dev/null http://hisen.me/curl -sS -D - -o /dev/null https://hisen.me/
+
+直连和走代理的结果一样。HTTP 确实有一次跳转，目标是自己网站的 HTTPS 地址。
+HTTP/1.1 301 Moved PermanentlyLocation: https://hisen.me/HTTP/2 200content-type: text/html; charset=utf-8
+
+再把首页、归档页和一篇文章下载下来，跟上次发布的文件逐字节比较，三份 HTML 都一样。搜了一下，里面连 63776 都没有。
+那浏览器是从哪儿知道这个地址的？
+curl 把 HTML 下载下来就结束了。浏览器还会按照 HTML 里的地址下载并执行 JavaScript。哪怕我一篇文章都没改，第三方今天返回的脚本也可能和昨天不同。
+2. 哪段脚本让浏览器跳走了？博客里有两处引用了 51.LA。我把两份脚本下载下来当文本看，在第二份里找到了那个端口。
+
+
+
+脚本
+用途
+处理
+
+
+
+sdk.51.la&#x2F;js-sdk-pro.min.js
+采集访问统计数据
+保留
+
+
+v6-widget.51.la&#x2F;…&#x2F;quote.js
+在页脚展示访问量
+移除
+
+
+触发跳转的只有一行代码。示例里隐去了目标 IP。
+location.href = &quot;https://[已隐去的目标 IP]:63776/&quot;;
+
+3. 修复我的博客用 Hexo 和 NexT 主题。所有页面共用一份页脚模板，所以只需要改一个文件。
+themes/next/layout/_partials/footer.swig
+
+修改前，主题信息和分享按钮之间有一段统计代码。这里隐藏了站点 ID，省略了展示参数，长行做了换行。
+  &lt;/div&gt;&#123;%- endif %&#125;&lt;!--统计展示--&gt;&lt;br/&gt;&lt;script id=&quot;LA-DATA-WIDGET&quot;        crossorigin=&quot;anonymous&quot;        charset=&quot;UTF-8&quot;        src=&quot;https://v6-widget.51.la/v6/站点ID/quote.js&quot;&gt;&lt;/script&gt;&#123;%- if theme.add_this_id %&#125;
+
+修改后，删掉原来的第 55 至 57 行，前后两段模板直接接上。
+  &lt;/div&gt;&#123;%- endif %&#125;&#123;%- if theme.add_this_id %&#125;
+
+页头的统计代码没动，文件在 themes&#x2F;next&#x2F;layout&#x2F;_partials&#x2F;head&#x2F;head.swig。页面底部不再显示访问量，统计 SDK 仍会加载。后台有没有正常收到数据，这次没验证。
+接下来重新生成并发布博客。
+hexo g -d
+]]></content>
+      <categories>
+        <category>Tech</category>
+      </categories>
+      <tags>
+        <tag>自建服务</tag>
+        <tag>运维</tag>
+        <tag>安全</tag>
+      </tags>
+  </entry>
 </search>
