@@ -18976,7 +18976,7 @@ ID ACCOUNT10 A11 B
       </tags>
   </entry>
   <entry>
-    <title>我的博客为什么会自动跳转到一个陌生 IP？</title>
+    <title>我的博客为什么会跳转到赌博网站？</title>
     <url>/20261227-51la-widget-redirect/</url>
     <content><![CDATA[0. 概览刚刚一个朋友告诉我，博客跳转到赌博网站了。打开 hisen.me，浏览器会跳到一个陌生的 IP，端口是 63776。
 我第一反应是，域名解析出问题了？

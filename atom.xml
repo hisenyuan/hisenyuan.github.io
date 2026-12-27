@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, hisenyuan</rights>
   <subtitle>hisenyuan's Blog</subtitle>
   <title>HiSEN</title>
-  <updated>2026-12-27T14:53:56.711Z</updated>
+  <updated>2026-12-27T14:55:53.238Z</updated>
   <entry>
     <author>
       <name>hisenyuan</name>
@@ -31,8 +31,8 @@
 <p>查了一圈，问题出在博客最底下那个显示访问量的挂件上。<br>51.la 的统计展示脚本 quote.js 被黑导致添加了跳转指令。</p>
 <p>10 月份，这个挂件也出过问题。<br>当时证书过期，浏览器拒绝加载脚本，页面底部少了几行数字。<br>这次脚本加载成功了，读者却看不了文章了。</p>]]>
     </summary>
-    <title>我的博客为什么会自动跳转到一个陌生 IP？</title>
-    <updated>2026-12-27T14:53:56.711Z</updated>
+    <title>我的博客为什么会跳转到赌博网站？</title>
+    <updated>2026-12-27T14:55:53.238Z</updated>
   </entry>
   <entry>
     <author>
